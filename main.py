@@ -40,6 +40,8 @@ def validate(candidate: str) -> None:
     chars = len(candidate)
     if not 1 <= chars <= MAX_CHARS:
         raise ValueError(f"entry is {chars} characters, outside 1..{MAX_CHARS}")
+    if len(candidate.split()) < 3:
+        raise ValueError("entry must read as a full excuse, not a fragment")
 
 
 def main() -> None:
